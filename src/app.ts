@@ -13,6 +13,7 @@ import {
 import type { IFinalEntry, IGames } from './utils/fetchGamesFromSheet';
 import type { ICompanyFrequency } from './utils/companyFrequency';
 import { getEntryFromData } from './utils/getEntryFromData';
+import { logDev } from './utils/devUtils';
 
 const fieldIconMap: Partial<Record<keyof IFinalEntry, string>> = {
 	'Missing Updates': '🔃',
@@ -289,6 +290,7 @@ const init = async () => {
 
 		const entry = getEntryFromData(data, h1);
 
+		logDev('data', data);
 		console.info('2nd Class Helper Entry?', entry);
 
 		if (entry && !document.querySelector(`#${INFO_WRAPPER_ID}`)) {

@@ -1,13 +1,14 @@
 {
   "name": "gog-2nd-class-ext",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Adds information about whether or not a game is on the list of Games that treat GOG customers as 2nd Class @ https://docs.google.com/spreadsheets/d/14haGnU2kcY6wV6ssBeyW6_mMk6kkVqZX-QvMKlgXGu0/",
   "main": "index.js",
   "scripts": {
     "start": "web-ext run --start-url=\"https://www.gog.com/game/a_hat_in_time\"",
+    "prestart:ffdev": "node scripts/check-ff-update.js",
     "start:ffdev": "web-ext run --firefox=firefoxdeveloperedition --start-url=\"https://www.gog.com/game/a_hat_in_time\"",
     "build": "esbuild src/app.ts --outdir=dist --bundle",
-    "watch": "npm run build -- --watch",
+    "watch": "NODE_ENV=development npm run build -- --watch",
     "parser": "node parser.js",
     "lint": "web-ext lint",
     "sign": "web-ext sign",
@@ -22,6 +23,12 @@
     "web-ext": "^10.4.0"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "web-ext-types": "^3.2.1"
+  },
+  "webExt": {
+    "ignoreFiles": [
+      "scripts"
+    ]
   }
 }

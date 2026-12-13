@@ -88,7 +88,7 @@ const fetchAchievementsFromSheet = async (games: IGames) => {
 
 		delete value[''];
 
-		const gameTitleKey = value.Title.toLowerCase();
+		const gameTitleKey = value.Title.toLowerCase().trim();
 
 		const existingGame = games[gameTitleKey] ?? ({} as IGameEntry);
 		const issuesCount = parseInt(existingGame['Issue #'] ?? '0', 10);
@@ -129,7 +129,7 @@ const fetchGamesFromSheet = async () => {
 
 		delete value[''];
 
-		games[value.Title.toLowerCase()] = value;
+		games[value.Title.toLowerCase().trim()] = value;
 	});
 
 	await fetchAchievementsFromSheet(games);

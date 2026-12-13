@@ -4,6 +4,7 @@ import type { IFinalEntry } from './fetchGamesFromSheet';
 
 var browser = browser || chrome;
 
+const VERSION_STORAGE_KEY = 'gog-2nd-helper-data-version';
 const DATA_STORAGE_KEY = 'gog-2nd-helper-data';
 const LAST_FETCHED_STORAGE_KEY = 'gog-2nd-helper-last-fetched';
 
@@ -49,15 +50,31 @@ const setStorageData = async (data) => {
 	await browser.storage.local.set(dataToStore);
 };
 
+const getAddonVersionsDiffer = async () => {
+	const currentVersion = await browser.runtime.getManifest().version;
+	const storedVersion = await browser.storage.local.get(VERSION_STORAGE_KEY);
+
+	return currentVersion !== storedVersion;
+};
+
+const setCurrentAddonVersion = async () => {
+	const currentVersion = await browser.runtime.getManifest().version;
+	const dataToStore = {
+		[VERSION_STORAGE_KEY]: currentVersion,
+	};
+
+	await browser.storage.local.set(dataToStore);
+};
+
 const getData = async () => {
 	const storedData = (await getStorageData()) as Record<string, IFinalEntry>;
 
-	if (storedData) {
-		const thousandXResist = storedData['1000xresist'];
+	const versionDiffers = await getAddonVersionsDiffer();
 
-		if (thousandXResist && thousandXResist.achievementsUrl) {
-			return storedData;
-		}
+	if (versionDiffers) {
+		await setCurrentAddonVersion();
+	} else if (storedData) {
+		return storedData;
 	}
 
 	const newData = await fetchGamesFromSheet();

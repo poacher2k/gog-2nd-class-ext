@@ -1,6 +1,7 @@
 {
 	"compilerOptions": {
 		// You have to explicitly set @types to get DefinitelyTyped type definitions
-		"typeRoots": ["node_modules/@types", "node_modules/web-ext-types"]
+		"typeRoots": ["node_modules/@types", "node_modules/web-ext-types"],
+		"types": ["node"]
 	}
 }
