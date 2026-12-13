@@ -52,7 +52,9 @@ const setStorageData = async (data) => {
 
 const getAddonVersionsDiffer = async () => {
 	const currentVersion = await browser.runtime.getManifest().version;
-	const storedVersion = await browser.storage.local.get(VERSION_STORAGE_KEY);
+	const storedVersion = (
+		await browser.storage.local.get(VERSION_STORAGE_KEY)
+	)?.[VERSION_STORAGE_KEY];
 
 	return currentVersion !== storedVersion;
 };
